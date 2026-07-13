@@ -20,12 +20,12 @@ export default async function ConversationPage({
     redirect("/login");
   }
 
-  const { data: conversation } = await supabase
+  const { data: conversationData } = await supabase
     .from("conversations")
     .select("*, listing:listings(*), buyer:profiles!conversations_buyer_id_fkey(*), seller:profiles!conversations_seller_id_fkey(*)")
     .eq("id", conversationId)
-    .single()
-    .overrideTypes<Conversation>();
+    .single();
+  const conversation = conversationData as Conversation | null;
 
   if (!conversation) {
     notFound();

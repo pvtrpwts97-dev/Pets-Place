@@ -12,23 +12,23 @@ export default async function ListingDetailPage({
   const { id } = await params;
   const supabase = await createClient();
 
-  const { data: listing } = await supabase
+  const { data: listingData } = await supabase
     .from("listings")
     .select("*")
     .eq("id", id)
-    .single()
-    .overrideTypes<Listing>();
+    .single();
+  const listing = listingData as Listing | null;
 
   if (!listing) {
     notFound();
   }
 
-  const { data: owner } = await supabase
+  const { data: ownerData } = await supabase
     .from("profiles")
     .select("*")
     .eq("id", listing.owner_id)
-    .single()
-    .overrideTypes<Profile>();
+    .single();
+  const owner = ownerData as Profile | null;
 
   const {
     data: { user },

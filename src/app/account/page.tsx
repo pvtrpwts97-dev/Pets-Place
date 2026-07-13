@@ -13,12 +13,12 @@ export default async function AccountPage() {
     redirect("/login");
   }
 
-  const { data: profile } = await supabase
+  const { data: profileData } = await supabase
     .from("profiles")
     .select("*")
     .eq("id", user.id)
-    .single()
-    .overrideTypes<Profile>();
+    .single();
+  const profile = profileData as Profile | null;
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">

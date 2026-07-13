@@ -13,23 +13,23 @@ export default async function FundraiserDetailPage({
   const { id } = await params;
   const supabase = await createClient();
 
-  const { data: fundraiser } = await supabase
+  const { data: fundraiserData } = await supabase
     .from("fundraisers")
     .select("*")
     .eq("id", id)
-    .single()
-    .overrideTypes<Fundraiser>();
+    .single();
+  const fundraiser = fundraiserData as Fundraiser | null;
 
   if (!fundraiser) {
     notFound();
   }
 
-  const { data: owner } = await supabase
+  const { data: ownerData } = await supabase
     .from("profiles")
     .select("*")
     .eq("id", fundraiser.owner_id)
-    .single()
-    .overrideTypes<Profile>();
+    .single();
+  const owner = ownerData as Profile | null;
 
   const { data: donations } = await supabase
     .from("donations")

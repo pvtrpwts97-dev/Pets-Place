@@ -11,23 +11,23 @@ export default async function LostFoundDetailPage({
   const { id } = await params;
   const supabase = await createClient();
 
-  const { data: post } = await supabase
+  const { data: postData } = await supabase
     .from("lost_found_posts")
     .select("*")
     .eq("id", id)
-    .single()
-    .overrideTypes<LostFoundPost>();
+    .single();
+  const post = postData as LostFoundPost | null;
 
   if (!post) {
     notFound();
   }
 
-  const { data: owner } = await supabase
+  const { data: ownerData } = await supabase
     .from("profiles")
     .select("*")
     .eq("id", post.owner_id)
-    .single()
-    .overrideTypes<Profile>();
+    .single();
+  const owner = ownerData as Profile | null;
 
   return (
     <div className="mx-auto max-w-3xl">
