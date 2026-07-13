@@ -25,7 +25,7 @@ export default async function ConversationPage({
     .select("*, listing:listings(*), buyer:profiles!conversations_buyer_id_fkey(*), seller:profiles!conversations_seller_id_fkey(*)")
     .eq("id", conversationId)
     .single()
-    .returns<Conversation>();
+    .overrideTypes<Conversation>();
 
   if (!conversation) {
     notFound();

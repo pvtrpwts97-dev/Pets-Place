@@ -18,7 +18,7 @@ export default async function FundraiserDetailPage({
     .select("*")
     .eq("id", id)
     .single()
-    .returns<Fundraiser>();
+    .overrideTypes<Fundraiser>();
 
   if (!fundraiser) {
     notFound();
@@ -29,7 +29,7 @@ export default async function FundraiserDetailPage({
     .select("*")
     .eq("id", fundraiser.owner_id)
     .single()
-    .returns<Profile>();
+    .overrideTypes<Profile>();
 
   const { data: donations } = await supabase
     .from("donations")

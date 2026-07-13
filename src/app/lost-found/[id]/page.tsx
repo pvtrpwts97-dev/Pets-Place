@@ -16,7 +16,7 @@ export default async function LostFoundDetailPage({
     .select("*")
     .eq("id", id)
     .single()
-    .returns<LostFoundPost>();
+    .overrideTypes<LostFoundPost>();
 
   if (!post) {
     notFound();
@@ -27,7 +27,7 @@ export default async function LostFoundDetailPage({
     .select("*")
     .eq("id", post.owner_id)
     .single()
-    .returns<Profile>();
+    .overrideTypes<Profile>();
 
   return (
     <div className="mx-auto max-w-3xl">

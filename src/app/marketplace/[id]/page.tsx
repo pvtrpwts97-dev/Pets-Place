@@ -17,7 +17,7 @@ export default async function ListingDetailPage({
     .select("*")
     .eq("id", id)
     .single()
-    .returns<Listing>();
+    .overrideTypes<Listing>();
 
   if (!listing) {
     notFound();
@@ -28,7 +28,7 @@ export default async function ListingDetailPage({
     .select("*")
     .eq("id", listing.owner_id)
     .single()
-    .returns<Profile>();
+    .overrideTypes<Profile>();
 
   const {
     data: { user },

@@ -18,7 +18,7 @@ export default async function AccountPage() {
     .select("*")
     .eq("id", user.id)
     .single()
-    .returns<Profile>();
+    .overrideTypes<Profile>();
 
   return (
     <div className="mx-auto max-w-md px-4 py-12">
